@@ -13,15 +13,21 @@ const Header = async() => {
   return (
     <header className="fixed top-0 w-full border-b bg-background/80 backdrop-blur-md z-50 supports-[backdrop-filter]:bg-background/60">
       <nav className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href="/">
-          <Image
-            src={"/logo5.png"}
-            alt="JobifyAI  Logo"
-            width={200}
-            height={60}
-            className="h-12 py-1 w-auto object-contain"
-          />
-        </Link>
+       <Link href="/" className="flex items-center gap-2 hover:opacity-90 transition">
+  <div className="flex items-center">
+    <Image
+      src="/logo5.png"
+      alt="JobifyAI Logo"
+      width={42}
+      height={42}
+      className="object-contain"
+    />
+  </div>
+  <span className="text-xl md:text-2xl font-semibold italic text-white tracking-tight inline-block pr-[2px]">
+  Jobify-AI
+</span>
+
+</Link>
 
         {/* Action Buttons */}
         <div className="flex items-center space-x-2 md:space-x-4">

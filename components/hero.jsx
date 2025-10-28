@@ -1,89 +1,3 @@
-// "use client";
-
-// import React, { useEffect, useRef, useState } from "react";
-// import Image from "next/image";
-// import { Button } from "@/components/ui/button";
-// import Link from "next/link";
-
-// const HeroSection = () => {
-//   const videoRef = useRef(null);
-//   const [isClient, setIsClient] = useState(false);
-
-//   // ✅ Prevent hydration mismatch
-//   useEffect(() => {
-//     setIsClient(true);
-//   }, []);
-
-//   // ✅ Scroll animation logic
-//   useEffect(() => {
-//     if (!isClient) return;
-//     const videoElement = videoRef.current;
-//     if (!videoElement) return;
-
-//     const handleScroll = () => {
-//       const scrollPosition = window.scrollY;
-//       const scrollThreshold = 100;
-
-//       if (scrollPosition > scrollThreshold) {
-//         videoElement.classList.add("scrolled");
-//       } else {
-//         videoElement.classList.remove("scrolled");
-//       }
-//     };
-
-//     window.addEventListener("scroll", handleScroll);
-//     return () => window.removeEventListener("scroll", handleScroll);
-//   }, [isClient]);
-
-//   return (
-//     <section className="w-full pt-36 md:pt-48 pb-10">
-//       <div className="space-y-6 text-center">
-//         <div className="space-y-6 mx-auto">
-//           <h1 className="text-5xl font-bold md:text-6xl lg:text-7xl xl:text-8xl gradient-title animate-gradient">
-//             Your AI Career Coach for
-//             <br />
-//             Professional Success
-//           </h1>
-//           <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl">
-//             Advance your career with personalized guidance, interview prep, and
-//             AI-powered tools for job success.
-//           </p>
-//         </div>
-
-//         <div className="flex justify-center space-x-4">
-//           <Link href="/sign-in">
-//             <Button size="lg" className="px-8">
-//               Get Started
-//             </Button>
-//           </Link>
-//           <Link href="https://www.linkedin.com/in/ali-naqi-69688a244/">
-//             <Button size="lg" variant="outline" className="px-8">
-//               Watch Demo
-//             </Button>
-//           </Link>
-//         </div>
-
-//         {/* ✅ Render the video only after hydration */}
-//         {isClient && (
-//           <div className="hero-video-wrapper mt-5 md:mt-0 flex justify-center">
-//             <div ref={videoRef} className="hero-video max-w-[900px] w-full">
-//               <video
-//                 src="/video4.mp4"
-//                 autoPlay
-//                 muted
-//                 loop
-//                 playsInline
-//                 className="rounded-lg shadow-2xl border mx-auto w-full h-auto object-cover"
-//               />
-//             </div>
-//           </div>
-//         )}
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default HeroSection;
 
 "use client";
 
@@ -124,9 +38,9 @@ const HeroSection = () => {
         {/* Headings */}
         <div className="space-y-6 mx-auto">
           <h1 className="text-5xl font-bold md:text-6xl lg:text-7xl xl:text-8xl gradient-title animate-gradient">
-            Your AI Career Coach for
+            Your Smart AI Guide
             <br />
-            Professional Success
+             to Career Growth
           </h1>
           <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl">
             Advance your career with personalized guidance, interview prep, and

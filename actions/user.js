@@ -3,9 +3,9 @@
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
-import { generateAIInsights } from "./dashboard"; // ✅ this function is in actions/dashboard.js
+import { generateAIInsights } from "./dashboard"; 
 
-// ✅ FIXED: Moved AI call *outside* transaction to avoid Prisma timeout
+
 export async function updateUser(data) {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
@@ -17,18 +17,18 @@ export async function updateUser(data) {
   if (!existingUser) throw new Error("User not found");
 
   try {
-    // ✅ Step 1: Check if insights already exist (outside transaction)
+   
     let industryInsight = await db.industryInsight.findUnique({
       where: { industry: data.industry },
     });
 
-    // ✅ Step 2: If not exist, generate using AI before transaction
+  
     let insights = null;
     if (!industryInsight) {
-      insights = await generateAIInsights(data.industry); // moved outside transaction
+      insights = await generateAIInsights(data.industry);
     }
 
-    // ✅ Step 3: Use transaction for DB writes only (fast operations)
+    
     const result = await db.$transaction(async (tx) => {
       // Create insights if needed
       if (!industryInsight && insights) {
@@ -55,8 +55,6 @@ export async function updateUser(data) {
       return { updatedUser, industryInsight };
     });
 
-    // ✅ Optional: revalidate dashboard or profile
-    // revalidatePath("/dashboard");
 
     return { success: true, ...result };
   } catch (error) {
@@ -65,7 +63,7 @@ export async function updateUser(data) {
   }
 }
 
-// ✅ Check if user has completed onboarding
+
 export async function getUserOnboardingStatus() {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
@@ -75,7 +73,7 @@ export async function getUserOnboardingStatus() {
       where: { clerkUserId: userId },
     });
 
-    // If user doesn't exist, create it safely
+    
     if (!user) {
       console.warn(" User not found in DB — creating new user record");
 

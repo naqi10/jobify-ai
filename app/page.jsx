@@ -22,8 +22,11 @@ export default function Home() {
       <HeroSection />
 
       {/* Features Section */}
-     <section className="w-full h-screen flex flex-col items-center justify-center text-center text-white bg-[linear-gradient(90deg,#020024_0%,#090979_35%,#00D4FF_100%)]">
-  <div className="container mx-auto px-4 md:px-6">
+     <section className="relative w-full h-screen flex flex-col items-center justify-center text-center text-white bg-[linear-gradient(90deg,#020024_0%,#090979_35%,#00D4FF_100%)] overflow-hidden">
+  {/* Grid overlay */}
+  <div className="absolute inset-0 bg-[linear-gradient(transparent_97%,rgba(0,0,0,0.15)_98%),linear-gradient(90deg,transparent_97%,rgba(0,0,0,0.15)_98%)] bg-[length:60px_60px] pointer-events-none"></div>
+
+  <div className="container mx-auto px-4 md:px-6 relative z-10">
     <h2 className="text-3xl font-bold tracking-tighter text-center mb-12 text-white drop-shadow-[0_1px_5px_rgba(230,184,0,0.4)]">
       Powerful Features for Your Career Growth
     </h2>
@@ -32,9 +35,12 @@ export default function Home() {
       {features.map((feature, index) => (
         <Card
           key={index}
-          className="border border-[#e6b800]/30 bg-[#111111]/50 backdrop-blur-sm hover:border-[#e6b800] hover:shadow-[0_0_15px_rgba(230,184,0,0.3)] transition-all duration-300"
+          className="group border border-[#e6b800]/30 bg-[#111111]/50 backdrop-blur-sm hover:border-[#e6b800] hover:shadow-[0_0_15px_rgba(230,184,0,0.3)] transition-all duration-300 relative overflow-hidden"
         >
-          <CardContent className="pt-6 text-center flex flex-col items-center">
+          {/* Shine effect */}
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-700 bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.3),transparent)] bg-[length:200%_200%] animate-[shine_2s_linear_infinite]"></div>
+
+          <CardContent className="pt-6 text-center flex flex-col items-center relative z-10">
             <div className="flex flex-col items-center justify-center">
               {feature.icon}
               <h3 className="text-xl font-semibold mb-2 text-[#fefefe]">{feature.title}</h3>
@@ -46,6 +52,7 @@ export default function Home() {
     </div>
   </div>
 </section>
+
 
 
       {/* Stats Section */}

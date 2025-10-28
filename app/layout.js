@@ -88,7 +88,7 @@ export default function RootLayout({ children }) {
           </a>
         </li>
         <li>
-          <a href="naqi42308@gmail.com" className="hover:text-blue-400 transition">
+          <a href="mailto:naqi42308@gmail.com" className="hover:text-blue-400 transition">
             <i className="fas fa-envelope"></i> Email
           </a>
         </li>
