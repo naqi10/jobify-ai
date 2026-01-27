@@ -4,7 +4,7 @@
 ### Your AI-Powered Career Companion  
 
 Build smarter resumes, generate tailored cover letters, get industry insights,  
-and practice interviews — all powered by AI.
+and practice interviews all powered by AI.
 
 </div>
 
